@@ -1,0 +1,58 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CarePoint | Doctor Appointments</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+  <main id="app">
+    <section id="auth-section">
+      <div class="auth-card">
+        <h1>CarePoint</h1>
+        <p>Book your healthcare appointments with ease.</p>
+
+        <div class="auth-tabs">
+          <button id="login-tab" class="active">Login</button>
+          <button id="signup-tab">Sign Up</button>
+        </div>
+
+        <form id="auth-form">
+          <div id="name-field" class="hidden">
+            <label for="name">Full Name</label>
+            <input id="name" type="text" placeholder="Enter your name">
+          </div>
+
+          <label for="email">Email Address</label>
+          <input id="email" type="email" placeholder="Enter your email" required>
+
+          <label for="password">Password</label>
+          <input id="password" type="password" placeholder="Enter password" required>
+
+          <button type="submit" id="auth-submit">Login</button>
+          <p id="auth-message"></p>
+        </form>
+      </div>
+    </section>
+
+    <section id="dashboard-section" class="hidden">
+      <header class="dashboard-header">
+        <h2>CarePoint</h2>
+        <div>
+          <span id="user-name"></span>
+          <button id="logout-button">Logout</button>
+        </div>
+      </header>
+
+      <div id="dashboard-content"></div>
+    </section>
+  </main>
+
+  <script src="/js/patient.js"></script>
+  <script src="/js/doctor.js"></script>
+  <script src="/js/auth.js"></script>
+</body>
+</html>

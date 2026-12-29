@@ -1,0 +1,279 @@
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f5f7fb;
+  color: #172033;
+  min-height: 100vh;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Authentication */
+
+#auth-section {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 420px;
+  background: white;
+  padding: 36px;
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(20, 35, 70, 0.08);
+}
+
+.auth-card h1 {
+  font-size: 30px;
+  margin-bottom: 8px;
+  color: #2563eb;
+}
+
+.auth-card > p {
+  color: #64748b;
+  margin-bottom: 28px;
+  font-size: 14px;
+}
+
+.auth-tabs {
+  display: flex;
+  background: #f1f5f9;
+  padding: 5px;
+  border-radius: 9px;
+  margin-bottom: 24px;
+}
+
+.auth-tabs button {
+  flex: 1;
+  padding: 11px;
+  border-radius: 7px;
+  background: transparent;
+  color: #64748b;
+}
+
+.auth-tabs button.active {
+  background: white;
+  color: #2563eb;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+form label {
+  display: block;
+  margin: 16px 0 7px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+form input, select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #dbe2ea;
+  border-radius: 8px;
+  outline: none;
+  background: white;
+}
+
+form input:focus, select:focus {
+  border-color: #2563eb;
+}
+
+#auth-submit {
+  width: 100%;
+  margin-top: 24px;
+  padding: 13px;
+  background: #2563eb;
+  color: white;
+  border-radius: 8px;
+  font-weight: 600;
+}
+
+#auth-submit:hover {
+  background: #1d4ed8;
+}
+
+#auth-message {
+  margin-top: 14px;
+  font-size: 13px;
+  color: #dc2626;
+}
+
+/* Dashboard */
+
+#dashboard-section {
+  min-height: 100vh;
+}
+
+.dashboard-header {
+  background: white;
+  padding: 18px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e5eaf0;
+}
+
+.dashboard-header h2 {
+  color: #2563eb;
+}
+
+.dashboard-header button {
+  background: #172033;
+  color: white;
+  padding: 9px 16px;
+  border-radius: 7px;
+  margin-left: 12px;
+}
+
+#dashboard-content {
+  max-width: 1100px;
+  margin: 36px auto;
+  padding: 0 24px;
+}
+
+@media (max-width: 600px) {
+  .auth-card {
+    padding: 25px;
+  }
+
+  .dashboard-header {
+    padding: 16px;
+  }
+
+  #dashboard-content {
+    padding: 0 16px;
+  }
+}
+
+
+/* Dashboard Components */
+
+.dashboard-description {
+  color: #64748b;
+  margin: 8px 0 24px;
+}
+
+.filter-section {
+  max-width: 320px;
+  margin-bottom: 24px;
+}
+
+.filter-section label,
+.dashboard-card label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.doctor-card,
+.dashboard-card,
+.appointment-card {
+  background: white;
+  border: 1px solid #e5eaf0;
+  border-radius: 12px;
+  padding: 22px;
+  margin-bottom: 18px;
+}
+
+.doctor-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.doctor-card p {
+  color: #64748b;
+  margin-top: 5px;
+}
+
+.doctor-card button,
+.dashboard-card button,
+.appointment-card button {
+  background: #2563eb;
+  color: white;
+  padding: 10px 16px;
+  border-radius: 7px;
+  font-weight: 600;
+}
+
+.dashboard-card h3 {
+  margin-bottom: 18px;
+}
+
+.dashboard-card input,
+.dashboard-card select {
+  margin-bottom: 16px;
+}
+
+#slots-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.slot-button {
+  padding: 11px 16px;
+  border: 1px solid #2563eb;
+  border-radius: 8px;
+  background: white;
+  color: #2563eb;
+}
+
+.slot-button:hover:not(:disabled) {
+  background: #2563eb;
+  color: white;
+}
+
+.slot-button:disabled {
+  background: #f1f5f9;
+  border-color: #e2e8f0;
+  color: #94a3b8;
+  cursor: not-allowed;
+}
+
+.appointment-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.appointment-card p {
+  color: #475569;
+  font-size: 14px;
+}
+
+.appointment-card button {
+  background: #dc2626;
+}
+
+@media (max-width: 650px) {
+  .doctor-card,
+  .appointment-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
