@@ -44,7 +44,7 @@ CarePoint is a full-stack web application that allows patients to find doctors, 
 ### 1. Clone the repository
 
 ```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
+git clone https://github.com/ankittadiyal/carepoint-doctor-appointment.git
 cd doctor-appointment-app
 ```
 
