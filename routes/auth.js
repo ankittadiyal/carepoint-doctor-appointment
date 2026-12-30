@@ -104,11 +104,22 @@ router.post("/login", async (req, res) => {
       role: user.role
     };
 
+  req.session.save((error) => {
+    if (error) {
+      console.error("Session save error:", error);
+
+      return res.status(500).json({
+        success: false,
+        message: "Unable to create session"
+      });
+    }
+
     return res.json({
       success: true,
       message: "Login successful",
       user: req.session.user
     });
+  });
 
   } catch (error) {
     console.error("Login error:", error);
