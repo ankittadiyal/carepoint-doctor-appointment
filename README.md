@@ -1,4 +1,3 @@
-
 # CarePoint – Doctor Appointment Booking System
 
 CarePoint is a full-stack web application that allows patients to find doctors, check available appointment slots, and manage their bookings. Doctors can manage their weekly availability and appointments.
@@ -45,7 +44,7 @@ CarePoint is a full-stack web application that allows patients to find doctors, 
 
 ```bash
 git clone https://github.com/ankittadiyal/carepoint-doctor-appointment.git
-cd doctor-appointment-app
+cd carepoint-doctor-appointment
 ```
 
 ### 2. Install dependencies
@@ -76,7 +75,7 @@ openssl rand -hex 32
 node database/seed.js
 ```
 
-The application creates its database tables automatically when the server starts.
+The application creates its database tables automatically when the server starts. The seed script creates the demo patient and doctor accounts if they do not already exist.
 
 ### 5. Start the application
 
@@ -96,7 +95,7 @@ Open http://localhost:5050 in your browser.
 - Email: `doctor@test.com`
 - Password: `Doctor@123`
 
-Demo accounts should be created in the local database before testing. The doctor account is created by the seed script. Register a patient account through the signup page.
+Both demo accounts are created automatically by the seed script.
 
 ## API Endpoints
 
@@ -167,8 +166,8 @@ The application logic, API flows, database structure, and tests were reviewed an
 - Email appointment confirmations.
 - Password reset functionality.
 - Improved doctor availability management with multiple shifts.
-- Persistent session storage for production.
-- Deployment and production monitoring.
+- Persistent database storage for production.
+- Enhanced session management and production monitoring.
 
 ## Project Type
 
