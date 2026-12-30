@@ -10,6 +10,7 @@ const doctorRoutes = require("./routes/doctors");
 const appointmentRoutes = require("./routes/appointments");
 
 const app = express();
+app.set("trust proxy", 1);
 console.log("SESSION_SECRET exists:", Boolean(process.env.SESSION_SECRET));
 console.log("NODE_ENV:", process.env.NODE_ENV);
 app.use(express.json());
