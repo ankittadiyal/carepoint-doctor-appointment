@@ -1,8 +1,8 @@
-
 const dashboardContent = document.getElementById("dashboard-content");
 
 let doctors = [];
 
+// Renders the patient dashboard: doctor filter, booking and appointments
 async function renderPatientDashboard() {
   dashboardContent.innerHTML = `
     <h2>Find a Doctor</h2>
@@ -47,6 +47,8 @@ async function renderPatientDashboard() {
   await loadPatientAppointments();
 }
 
+// GET /api/doctors?specialization=...
+// Loads doctors, optionally filtered by specialization
 async function loadDoctors(specialization = "") {
   const container = document.getElementById("doctors-list");
 
@@ -65,23 +67,23 @@ async function loadDoctors(specialization = "") {
 
     doctors = data.doctors || [];
 
-    const filter = document.getElementById("specialization-filter");
-    const selected = filter.value;
+    // Build the dropdown only from the unfiltered list
+    if (!specialization) {
+      const filter = document.getElementById("specialization-filter");
 
-    const specializations = [
-      ...new Set(doctors.map(d => d.specialization).filter(Boolean))
-    ];
+      const specializations = [
+        ...new Set(doctors.map(d => d.specialization).filter(Boolean))
+      ];
 
-    filter.innerHTML = '<option value="">All Specializations</option>';
+      filter.innerHTML = '<option value="">All Specializations</option>';
 
-    specializations.forEach(item => {
-      const option = document.createElement("option");
-      option.value = item;
-      option.textContent = item;
-      filter.appendChild(option);
-    });
-
-    filter.value = selected;
+      specializations.forEach(item => {
+        const option = document.createElement("option");
+        option.value = item;
+        option.textContent = item;
+        filter.appendChild(option);
+      });
+    }
 
     container.innerHTML = "";
 
@@ -105,13 +107,12 @@ async function loadDoctors(specialization = "") {
       button.textContent = "View Available Slots";
 
       button.addEventListener("click", () => {
-        document.getElementById("booking-section").classList.remove("hidden");
+        const section = document.getElementById("booking-section");
+        section.classList.remove("hidden");
+        section.dataset.doctorId = doctor.id;
+
         document.getElementById("selected-doctor").textContent =
           `Book with ${doctor.name}`;
-
-        document.getElementById("booking-section").dataset.doctorId =
-          doctor.id;
-
         document.getElementById("appointment-date").value = "";
         document.getElementById("slots-list").textContent =
           "Select a date to view slots.";
@@ -126,6 +127,8 @@ async function loadDoctors(specialization = "") {
   }
 }
 
+// GET /api/doctors/:id/slots?date=YYYY-MM-DD
+// Shows 30-minute slots; booked and past ones are disabled
 async function loadSlots() {
   const section = document.getElementById("booking-section");
   const doctorId = section.dataset.doctorId;
@@ -181,6 +184,8 @@ async function loadSlots() {
   }
 }
 
+// POST /api/appointments/book
+// Books the selected slot, then refreshes slots and appointments
 async function bookAppointment(doctorId, date, startTime) {
   try {
     const response = await fetch("/api/appointments/book", {
@@ -208,6 +213,8 @@ async function bookAppointment(doctorId, date, startTime) {
   }
 }
 
+// GET /api/appointments/my
+// Shows the patient's appointments as Upcoming and Past
 async function loadPatientAppointments() {
   const container = document.getElementById("patient-appointments");
 
@@ -224,36 +231,47 @@ async function loadPatientAppointments() {
     }
 
     const appointments = data.appointments || [];
-
     container.innerHTML = "";
 
-    if (!appointments.length) {
-      container.textContent = "No appointments yet.";
-      return;
-    }
+    // Upcoming = still booked and the time has not passed
+    const isUpcoming = a =>
+      a.status === "booked" &&
+      new Date(`${a.appointment_date}T${a.start_time}`) > new Date();
 
-    appointments.forEach(appointment => {
-      const card = document.createElement("div");
-      card.className = "appointment-card";
+    const groups = [
+      ["Upcoming", appointments.filter(isUpcoming).reverse()],
+      ["Past & Cancelled", appointments.filter(a => !isUpcoming(a))]
+    ];
 
-      const details = document.createElement("p");
-      details.textContent =
-        `${appointment.doctor_name} | ${appointment.appointment_date} | ${appointment.start_time} | ${appointment.status}`;
+    groups.forEach(([title, list]) => {
+      const heading = document.createElement("h4");
+      heading.textContent = title;
+      container.appendChild(heading);
 
-      card.appendChild(details);
-
-      if (appointment.status === "booked") {
-        const button = document.createElement("button");
-        button.textContent = "Cancel Appointment";
-
-        button.addEventListener("click", () => {
-          cancelAppointment(appointment.id);
-        });
-
-        card.appendChild(button);
+      if (!list.length) {
+        container.append("No appointments.");
       }
 
-      container.appendChild(card);
+      list.forEach(appointment => {
+        const card = document.createElement("div");
+        card.className = "appointment-card";
+
+        const details = document.createElement("p");
+        details.textContent =
+          `${appointment.doctor_name} | ${appointment.appointment_date} | ${appointment.start_time} | ${appointment.status}`;
+        card.appendChild(details);
+
+        if (isUpcoming(appointment)) {
+          const button = document.createElement("button");
+          button.textContent = "Cancel Appointment";
+          button.addEventListener("click", () => {
+            cancelAppointment(appointment.id);
+          });
+          card.appendChild(button);
+        }
+
+        container.appendChild(card);
+      });
     });
 
   } catch (error) {
@@ -261,6 +279,8 @@ async function loadPatientAppointments() {
   }
 }
 
+// PATCH /api/appointments/:id/cancel
+// Cancels a booked appointment, then refreshes the lists
 async function cancelAppointment(id) {
   try {
     const response = await fetch(`/api/appointments/${id}/cancel`, {

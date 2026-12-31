@@ -6,6 +6,8 @@ const db = require("../database/db");
 const router = express.Router();
 
 // Patient signup
+// POST /api/auth/signup  (public)
+// Registers a new patient. Doctor accounts cannot be created here.
 router.post("/signup", async (req, res) => {
   try {
     const { name, email, password } = req.body;
@@ -61,6 +63,8 @@ router.post("/signup", async (req, res) => {
 });
 
 
+// POST /api/auth/login  (public)
+// Checks email and password, then creates a session (patient or doctor).
 router.post("/login", async (req, res) => {
   try {
     const { email, password } = req.body;
@@ -134,6 +138,9 @@ router.post("/login", async (req, res) => {
 
 const { requireAuth } = require("../middleware/auth");
 
+
+// GET /api/auth/me  (logged-in users)
+// Returns the current user, used by the frontend to check the session.
 router.get("/me", requireAuth, (req, res) => {
   res.json({
     success: true,
@@ -141,6 +148,9 @@ router.get("/me", requireAuth, (req, res) => {
   });
 });
 
+
+// POST /api/auth/logout  (logged-in users)
+// Destroys the session and clears the session cookie.
 router.post("/logout", requireAuth, (req, res) => {
   req.session.destroy((error) => {
     if (error) {

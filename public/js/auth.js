@@ -1,4 +1,3 @@
-
 const authSection = document.getElementById("auth-section");
 const dashboardSection = document.getElementById("dashboard-section");
 
@@ -16,11 +15,13 @@ const logoutButton = document.getElementById("logout-button");
 
 let authMode = "login";
 
+// Shows a message below the form (red for error, green for success)
 function showMessage(message, isError = true) {
   authMessage.textContent = message;
   authMessage.style.color = isError ? "#dc2626" : "#16a34a";
 }
 
+// Switches the form between Login and Sign Up
 function setAuthMode(mode) {
   authMode = mode;
 
@@ -41,6 +42,8 @@ function setAuthMode(mode) {
 loginTab.addEventListener("click", () => setAuthMode("login"));
 signupTab.addEventListener("click", () => setAuthMode("signup"));
 
+// POST /api/auth/signup or POST /api/auth/login
+// Submits the form based on the selected tab
 authForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
@@ -76,8 +79,15 @@ authForm.addEventListener("submit", async (event) => {
       return;
     }
 
-    showMessage(data.message, false);
+    // Signup does not create a session, so ask the user to log in
+    if (authMode === "signup") {
+      authForm.reset();
+      setAuthMode("login");
+      showMessage("Account created. Please log in.", false);
+      return;
+    }
 
+    showMessage(data.message, false);
     await checkAuth();
 
   } catch (error) {
@@ -90,6 +100,8 @@ authForm.addEventListener("submit", async (event) => {
   }
 });
 
+// GET /api/auth/me
+// Checks the session and shows the doctor or patient dashboard
 async function checkAuth() {
   try {
     const response = await fetch("/api/auth/me", {
@@ -120,6 +132,8 @@ async function checkAuth() {
   }
 }
 
+// POST /api/auth/logout
+// Ends the session and returns to the login screen
 logoutButton.addEventListener("click", async () => {
   try {
     await fetch("/api/auth/logout", {
@@ -138,4 +152,5 @@ logoutButton.addEventListener("click", async () => {
   }
 });
 
+// On page load, keep the user logged in if a session exists
 checkAuth();
